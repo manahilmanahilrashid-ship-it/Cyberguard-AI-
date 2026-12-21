@@ -365,7 +365,7 @@
         resultBox.style.display = "none";
 
         try {
-            const response = await fetch("/.netlify/functions/scan", {
+            const response = await fetch("/api/scan", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ message, question })
