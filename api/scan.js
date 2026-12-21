@@ -23,7 +23,7 @@ Roman Urdu mein bohat wazeh, aasaan aur mukammal jawab do:
    - **Aage Kya Nuqsan Ho Sakta Hai:** (WhatsApp/Instagram hack, JazzCash/EasyPaisa ya bank account khali hona).`;
 
         const baseUrl = ["https://", "generativelanguage", ".", "googleapis", ".", "com"].join("");
-        const apiUrl = `${baseUrl}/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+        const apiUrl = `${baseUrl}/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`;
 
         const response = await fetch(apiUrl, {
             method: "POST",
