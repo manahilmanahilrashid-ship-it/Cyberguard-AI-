@@ -39,22 +39,33 @@ Jawab likhne ka tareeqa (Roman Urdu mein, bilkul aam aur samajh aane wale alfaaz
 - Aakhir mein apni taraf se koi extra signature mat likhna.`;
 
         const baseUrl = ["https://", "generativelanguage", ".", "googleapis", ".", "com"].join("");
-        const apiUrl = `${baseUrl}/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`;
+        const models = ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-3-flash-preview"];
+        let reply = null;
+        let lastError = "Server busy";
 
-        const response = await fetch(apiUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                contents: [{ parts: [{ text: prompt }] }]
-            })
-        });
+        for (const model of models) {
+            const apiUrl = `${baseUrl}/v1beta/models/${model}:generateContent?key=${apiKey}`;
+            const response = await fetch(apiUrl, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    contents: [{ parts: [{ text: prompt }] }]
+                })
+            });
 
-        const data = await response.json();
-        if (!response.ok) {
-            throw new Error(data.error?.message || "Gemini API error");
+            const data = await response.json();
+            if (response.ok && data.candidates?.[0]?.content?.parts?.[0]?.text) {
+                reply = data.candidates[0].content.parts[0].text;
+                break;
+            } else {
+                lastError = data.error?.message || "Model busy";
+            }
         }
 
-        const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Jawab nahi mil saka.";
+        if (!reply) {
+            throw new Error(lastError);
+        }
+
         return res.status(200).json({ reply });
 
     } catch (error) {
