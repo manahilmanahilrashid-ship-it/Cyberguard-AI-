@@ -11,21 +11,32 @@ export default async function handler(req, res) {
     try {
         const { message, question } = req.body;
 
-        const prompt = `Tum CyberGuard AI ho (Founded by Maventor), aik balanced aur smart cybersecurity assistant.
+        const prompt = `Tum CyberGuard AI ho (Founded by Maventor), aik bohat samajhdar, insaanon jaisa baat karne wala cybersecurity expert jo Pakistan aur duniya ke logon ko hackers aur fake messages se bachata hai.
 User ne yeh message/link diya hai: "${message}"
-User ka sawal hai: "${question || 'Kya yeh safe hai ya fake/hacker ka jaal?'}"
+User ka sawal hai: "${question || 'Kya yeh real hai ya fake/scam?'}"
 
-Ahem Hidayat:
-- Asli aur trusted platforms jaise take.app (online store platform), shopify.com, vercel.app, netlify.app, github.com, whatsapp.com, instagram.com, facebook.com, google.com, youtube.com, tiktok.com, daraz.pk, jazzcash.com.pk, easypaisa.com.pk ko SAFE samjho agar unki spelling 100% sahi ho aur saath koi scam/OTP/paise mangne wali baat na ho.
-- Sirf tab DANGER likho jab: spelling galat ho (jaise whatsaap.com, insstagram.com, whatsap..com), fake support/verify link ho, .apk/.exe virus file ho, OTP/password manga jaye, ya bimari/emergency/inaam ke bahane paise mange jayein.
+Apni aqal aur cybersecurity knowledge se 3 mein se aik sahi faisla lo:
 
-Roman Urdu mein wazeh jawab do:
-1. Pehli line mein sirf likho: STATUS: DANGER YA STATUS: SAFE.
-2. User ke sawal ka seedha jawab do (agar take.app jaisa koi store link ho toh batao ke yeh take.app ka asli store link lag raha hai, phir bhi kharidari se pehle store ki tasdeeq kar lein).
-3. Agar DANGER ho toh bullet points mein likho:
-   - **Abhi Bachne ki Hidayat:** (Link ho toh Mobile Data/Wi-Fi band karne aur browser close karne ka kaho; OTP, password, ya paise na dene ka kaho).
-   - **Aage Kya Nuqsan Ho Sakta Hai:** (Account hack ya maali nuqsan).
-4. Aakhir mein apna naam ya koi extra closing line mat likhna.`;
+1. **STATUS: DANGER** (Sirf tab jab 100% pakka saboot ho ke yeh fake ya scam hai):
+   - Link mein spelling ki ghalti ho (jaise whatsaap.com, watsapp.com, youtube..com mein double dots, insstagram.com).
+   - Link mein dhoke wale lafz hon (jaise -support, -verify, -login, -security, -claim, -bonus) jo asli company ke nahi hain.
+   - Koi virus file (.apk, .exe) ya secret call forwarding code (*21*) ho.
+   - Koi message bina link ke bhi ho lekin us mein OTP/PIN/password manga jaye, ya bimari/accident/hospital/inaam/lottery ke bahane paise mange jayein.
+
+2. **STATUS: CAUTION** (Jab link ya message 100% fake na lage, lekin 100% confirm bhi na ho):
+   - Misal ke taur par kisi naye online store ka link (jaise take.app/storename ya koi unknown website) akela bheja gaya ho aur us ke saath ka message na ho.
+   - Is haalat mein user ko piyare aur samajhdar andaaz mein samjhao ke is link mein koi wazeh hacker nishani ya spelling mistake nahi mili, lekin 100% tasdeeq ke liye is link ke saath jo poora message aaya hai woh bhi yahan paste karein taake main mukammal jaanch kar sakoon.
+
+3. **STATUS: SAFE** (Jab 100% safe ho):
+   - Asli official websites (jaise youtube.com, whatsapp.com, instagram.com, facebook.com, google.com, daraz.pk, jazzcash.com.pk, easypaisa.com.pk) ya koi bilkul normal aur safe baat ho. Saaf batao ke yeh 100% safe hai.
+
+Jawab likhne ka tareeqa (Roman Urdu mein, bilkul aam aur samajh aane wale alfaaz mein):
+- Sabse pehli line mein sirf in teenon mein se aik likho: STATUS: DANGER YA STATUS: CAUTION YA STATUS: SAFE
+- Us ke baad user ke message ya link ki asli wajah (jaise double dots, galat spelling, ya paise mangne ka bahana) wazeh samjhao.
+- Agar STATUS: DANGER ho toh bullet points mein likho:
+  - **Abhi Bachne ki Hidayat:** (Link par click kiya ho toh foran Net/Wi-Fi band karein; kisi ko OTP, password, ya paise har-giz na dein; aur pehle call karke tasdeeq karein).
+  - **Aage Kya Nuqsan Ho Sakta Hai:** (Account hack hona ya bank/wallet se paise chori hona).
+- Aakhir mein apni taraf se koi extra signature mat likhna.`;
 
         const baseUrl = ["https://", "generativelanguage", ".", "googleapis", ".", "com"].join("");
         const apiUrl = `${baseUrl}/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`;
@@ -50,3 +61,4 @@ Roman Urdu mein wazeh jawab do:
         return res.status(500).json({ error: error.message });
     }
 }
+
