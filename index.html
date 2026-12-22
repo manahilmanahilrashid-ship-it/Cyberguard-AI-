@@ -15,11 +15,7 @@
             align-items: center;
             padding: 16px;
         }
-        .wrapper {
-            width: 100%;
-            max-width: 480px; /* Mobile-first VIP layout */
-        }
-        /* Main Glassmorphic 3D Card */
+        .wrapper { width: 100%; max-width: 480px; }
         .main-card {
             background: linear-gradient(145deg, rgba(20, 30, 48, 0.85), rgba(10, 15, 26, 0.95));
             backdrop-filter: blur(16px);
@@ -29,12 +25,7 @@
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
             margin-bottom: 24px;
         }
-        .top-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 14px;
-        }
+        .top-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
         .version-pill {
             background: rgba(0, 255, 170, 0.12);
             color: #00ffaa;
@@ -45,25 +36,10 @@
             font-weight: 700;
             letter-spacing: 0.5px;
         }
-        .founder-top {
-            font-size: 12px;
-            color: #94a3b8;
-            font-weight: 600;
-        }
-        .founder-top span {
-            color: #00ffaa;
-        }
-        .brand-header {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-        /* Custom 3D Shield SVG Container */
-        .logo-3d {
-            width: 64px;
-            height: 64px;
-            margin: 0 auto 10px;
-            filter: drop-shadow(0 8px 16px rgba(0, 255, 170, 0.35));
-        }
+        .founder-top { font-size: 12px; color: #94a3b8; font-weight: 600; }
+        .founder-top span { color: #00ffaa; }
+        .brand-header { text-align: center; margin-bottom: 20px; }
+        .logo-3d { width: 64px; height: 64px; margin: 0 auto 10px; filter: drop-shadow(0 8px 16px rgba(0, 255, 170, 0.35)); }
         .brand-header h1 {
             font-size: 26px;
             font-weight: 800;
@@ -73,24 +49,9 @@
             letter-spacing: -0.3px;
             margin-bottom: 6px;
         }
-        .mission-text {
-            font-size: 12.5px;
-            color: #94a3b8;
-            line-height: 1.5;
-            padding: 0 6px;
-        }
-        .input-group {
-            margin-bottom: 14px;
-        }
-        label {
-            display: block;
-            font-size: 12.5px;
-            font-weight: 600;
-            color: #cbd5e1;
-            margin-bottom: 6px;
-            letter-spacing: 0.3px;
-        }
-        /* 3D Recessed Glass Inputs */
+        .mission-text { font-size: 12.5px; color: #94a3b8; line-height: 1.5; padding: 0 6px; }
+        .input-group { margin-bottom: 14px; }
+        label { display: block; font-size: 12.5px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; letter-spacing: 0.3px; }
         textarea, input[type="text"] {
             width: 100%;
             background: rgba(6, 10, 19, 0.85);
@@ -103,18 +64,9 @@
             box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.6);
             transition: all 0.25s ease;
         }
-        textarea::placeholder, input::placeholder {
-            color: #64748b;
-            font-size: 13px;
-        }
-        textarea:focus, input:focus {
-            border-color: #00ffaa;
-            box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.6), 0 0 0 3px rgba(0, 255, 170, 0.15);
-        }
-        textarea {
-            height: 105px;
-            resize: none;
-        }
+        textarea::placeholder, input::placeholder { color: #64748b; font-size: 13px; }
+        textarea:focus, input:focus { border-color: #00ffaa; box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.6), 0 0 0 3px rgba(0, 255, 170, 0.15); }
+        textarea { height: 105px; resize: none; }
         .scan-btn {
             width: 100%;
             background: linear-gradient(135deg, #00ffaa 0%, #00b8ff 100%);
@@ -129,64 +81,35 @@
             transition: transform 0.2s, box-shadow 0.2s;
             letter-spacing: 0.3px;
         }
-        .scan-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 25px rgba(0, 255, 170, 0.35);
-        }
-        .scan-btn:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-        /* Result Box */
-        .result-box {
-            margin-top: 18px;
-            padding: 16px;
-            border-radius: 14px;
-            display: none;
-            line-height: 1.65;
-            font-size: 14px;
-        }
-        .safe {
-            background: rgba(16, 185, 129, 0.14);
-            border: 1px solid #10b981;
-            color: #d1fae5;
-        }
-        .danger {
-            background: rgba(239, 68, 68, 0.16);
-            border: 1.5px solid #ef4444;
-            color: #fee2e2;
-        }
-        .result-title {
-            font-size: 17px;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-        .ai-body {
-            background: rgba(0, 0, 0, 0.4);
-            padding: 12px;
-            border-radius: 10px;
-            border-left: 3px solid #00ffaa;
-            color: #ffffff;
-        }
+        .scan-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(0, 255, 170, 0.35); }
+        .scan-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        
+        /* Result Box States */
+        .result-box { margin-top: 18px; padding: 16px; border-radius: 14px; display: none; line-height: 1.65; font-size: 14px; }
+        .safe { background: rgba(16, 185, 129, 0.14); border: 1px solid #10b981; color: #d1fae5; }
+        .caution { background: rgba(245, 158, 11, 0.15); border: 1.5px solid #f59e0b; color: #fef3c7; }
+        .danger { background: rgba(239, 68, 68, 0.16); border: 1.5px solid #ef4444; color: #fee2e2; }
+        .result-title { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+        .ai-body { background: rgba(0, 0, 0, 0.4); padding: 12px; border-radius: 10px; border-left: 3px solid #00ffaa; color: #ffffff; }
+        .caution .ai-body { border-left-color: #f59e0b; }
         .danger .ai-body { border-left-color: #ef4444; }
 
-        /* Scroll Section: Cyber Awareness Cards */
-        .awareness-section {
-            margin-top: 10px;
-        }
-        .section-heading {
-            text-align: center;
-            margin-bottom: 16px;
-        }
-        .section-heading h2 {
-            font-size: 18px;
-            color: #e2e8f0;
-            margin-bottom: 4px;
-        }
-        .section-heading p {
+        /* Permanent CyberGuard Promise Note */
+        .guard-note {
+            margin-top: 12px;
+            padding: 11px 12px;
+            border-radius: 10px;
+            background: rgba(0, 255, 170, 0.08);
+            border: 1px dashed rgba(0, 255, 170, 0.35);
+            color: #a7f3d0;
             font-size: 12.5px;
-            color: #94a3b8;
+            line-height: 1.5;
         }
+
+        .awareness-section { margin-top: 10px; }
+        .section-heading { text-align: center; margin-bottom: 16px; }
+        .section-heading h2 { font-size: 18px; color: #e2e8f0; margin-bottom: 4px; }
+        .section-heading p { font-size: 12.5px; color: #94a3b8; }
         .info-card {
             background: linear-gradient(145deg, rgba(18, 26, 43, 0.9), rgba(10, 14, 24, 0.95));
             border: 1px solid rgba(148, 163, 184, 0.15);
@@ -195,55 +118,19 @@
             margin-bottom: 14px;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
         }
-        .card-visual {
-            width: 100%;
-            height: 110px;
-            border-radius: 12px;
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
-        .visual-phishing {
-            background: linear-gradient(135deg, #1e1b4b, #31102f);
-            border: 1px solid rgba(244, 63, 94, 0.3);
-        }
-        .visual-otp {
-            background: linear-gradient(135deg, #0f292e, #162238);
-            border: 1px solid rgba(0, 255, 170, 0.3);
-        }
-        .visual-impersonation {
-            background: linear-gradient(135deg, #2a1f10, #1c192b);
-            border: 1px solid rgba(245, 158, 11, 0.3);
-        }
-        .info-card h3 {
-            font-size: 15px;
-            color: #ffffff;
-            margin-bottom: 6px;
-        }
-        .info-card p {
-            font-size: 13px;
-            color: #94a3b8;
-            line-height: 1.5;
-        }
-        .footer {
-            text-align: center;
-            padding: 20px 10px;
-            font-size: 12px;
-            color: #64748b;
-        }
-        .footer span {
-            color: #00ffaa;
-            font-weight: 600;
-        }
+        .card-visual { width: 100%; height: 110px; border-radius: 12px; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; }
+        .visual-phishing { background: linear-gradient(135deg, #1e1b4b, #31102f); border: 1px solid rgba(244, 63, 94, 0.3); }
+        .visual-otp { background: linear-gradient(135deg, #0f292e, #162238); border: 1px solid rgba(0, 255, 170, 0.3); }
+        .visual-impersonation { background: linear-gradient(135deg, #2a1f10, #1c192b); border: 1px solid rgba(245, 158, 11, 0.3); }
+        .info-card h3 { font-size: 15px; color: #ffffff; margin-bottom: 6px; }
+        .info-card p { font-size: 13px; color: #94a3b8; line-height: 1.5; }
+        .footer { text-align: center; padding: 20px 10px; font-size: 12px; color: #64748b; }
+        .footer span { color: #00ffaa; font-weight: 600; }
     </style>
 </head>
 <body>
 
 <div class="wrapper">
-    <!-- Top VIP Mobile Screen Card -->
     <div class="main-card">
         <div class="top-meta">
             <span class="version-pill">v5.0 • AI SHIELD</span>
@@ -251,7 +138,6 @@
         </div>
 
         <div class="brand-header">
-            <!-- Custom 3D Aesthetic Shield Logo -->
             <div class="logo-3d">
                 <svg viewBox="0 0 100 100" fill="none" xmlns="http://w3.org">
                     <defs>
@@ -276,12 +162,12 @@
 
         <div class="input-group">
             <label for="messageInput">Suspicious Message or Link</label>
-            <textarea id="messageInput" placeholder="Paste any suspicious SMS, WhatsApp text, or unknown URL to detect hidden hacker traps..."></textarea>
+            <textarea id="messageInput" placeholder="Paste any unknown link or suspicious message asking for money, OTP, or clicks..."></textarea>
         </div>
 
         <div class="input-group">
             <label for="userPrompt">Your Security Question (Optional)</label>
-            <input type="text" id="userPrompt" placeholder="e.g., Is this link authentic or a phishing attempt?">
+            <input type="text" id="userPrompt" placeholder="e.g., Is this link real or a fake scam message?">
         </div>
 
         <button class="scan-btn" id="scanBtn" onclick="scanNow()">Analyze & Protect Now</button>
@@ -289,17 +175,18 @@
         <div id="resultBox" class="result-box">
             <div id="resultTitle" class="result-title"></div>
             <div id="aiBody" class="ai-body"></div>
+            <div class="guard-note">
+                🛡️ <b>CyberGuard AI Aapke Saath Hai:</b> Hum aapko fake links aur online frauds se bachane ke liye hain. Jab bhi koi anjaan link ya paise mangne wala mashkook message aaye, click karne se pehle yahan zaroor paste karein!
+            </div>
         </div>
     </div>
 
-    <!-- Scroll Section: Cyber Threat Awareness Visual Cards -->
     <div class="awareness-section">
         <div class="section-heading">
             <h2>Digital Safety Guidelines</h2>
             <p>Stay one step ahead of cybercriminals</p>
         </div>
 
-        <!-- Card 1 -->
         <div class="info-card">
             <div class="card-visual visual-phishing">
                 <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -312,7 +199,6 @@
             <p>Hackers alter single letters in trusted domains (such as <i>whatsaap.com</i> or <i>insstagram.com</i>). Always verify the exact spelling before entering credentials.</p>
         </div>
 
-        <!-- Card 2 -->
         <div class="info-card">
             <div class="card-visual visual-otp">
                 <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#00ffaa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -325,7 +211,6 @@
             <p>No bank, JazzCash, EasyPaisa, or social platform will ever ask for your SMS verification PIN. Sharing it gives attackers instant access to your accounts.</p>
         </div>
 
-        <!-- Card 3 -->
         <div class="info-card">
             <div class="card-visual visual-impersonation">
                 <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -375,9 +260,12 @@
             if (!response.ok || !data.reply) throw new Error(data.error || "Connection error");
 
             const reply = data.reply;
-            const isDanger = reply.toUpperCase().includes("STATUS: DANGER");
+            const upperReply = reply.toUpperCase();
+            const isDanger = upperReply.includes("STATUS: DANGER");
+            const isCaution = upperReply.includes("STATUS: CAUTION");
+
             const cleanText = reply
-                .replace(/STATUS:\s*(DANGER|SAFE)/gi, "")
+                .replace(/STATUS:\s*(DANGER|CAUTION|SAFE)/gi, "")
                 .replace(/\*\*(.*?)\*\*/g, "<b>$1</b>")
                 .trim()
                 .replace(/\n/g, "<br>");
@@ -387,10 +275,13 @@
 
             if (isDanger) {
                 resultBox.classList.add("danger");
-                resultTitle.innerHTML = "🚨 HIGH ALERT: Threat / Scam Detected!";
+                resultTitle.innerHTML = "🚨 HIGH ALERT: 100% Fake / Scam Detected!";
+            } else if (isCaution) {
+                resultBox.classList.add("caution");
+                resultTitle.innerHTML = "⚠️ VERIFY FIRST: Poora Message Paste Karein";
             } else {
                 resultBox.classList.add("safe");
-                resultTitle.innerHTML = "✅ SAFE: No Immediate Threat Found";
+                resultTitle.innerHTML = "✅ 100% SAFE: Yeh Bilkul Safe Lag Raha Hai";
             }
 
             aiBody.innerHTML = cleanText;
